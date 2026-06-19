@@ -1,0 +1,8 @@
+/* public/styles.css */
+body {
+  height: 100vh;
+  color: red;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

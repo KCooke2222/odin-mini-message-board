@@ -1,0 +1,19 @@
+<!-- index.ejs -->
+<html>
+  <head>
+    <title>Homepage</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <title>Mini Message Board</title>
+    <ul>
+  <% messages.forEach((message, index) => { %>
+  <p><%= message.text %></p>
+  <p><%= message.user %></p>
+  <p><%= message.added %></p>
+  <a href="/details/<%= index %>">ℹ️</a>
+<% }); %>
+</ul>
+<a href="/new">New Message</a>
+  </body>
+</html>
