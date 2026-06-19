@@ -1,19 +1,43 @@
 <!-- index.ejs -->
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <title>Homepage</title>
-    <link rel="stylesheet" href="/styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Message Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <title>Mini Message Board</title>
-    <ul>
-  <% messages.forEach((message, index) => { %>
-  <p><%= message.text %></p>
-  <p><%= message.user %></p>
-  <p><%= message.added %></p>
-  <a href="/details/<%= index %>">ℹ️</a>
-<% }); %>
-</ul>
-<a href="/new">New Message</a>
+    <div class="container">
+      <header class="site-header">
+        <h1>The Message Board</h1>
+        <p class="tagline">Pin a note · <%= messages.length %> posted</p>
+      </header>
+
+      <ul class="messages">
+        <% messages.forEach((message, index) => { %>
+          <li class="message-card">
+            <div class="body">
+              <p class="text"><%= message.text %></p>
+              <p class="meta">
+                <span class="author"><%= message.user %></span>
+                · <%= message.added.toLocaleString() %>
+              </p>
+            </div>
+            <a class="info-link" href="/details/<%= index %>" title="Details">ℹ️</a>
+          </li>
+        <% }); %>
+      </ul>
+
+      <div class="actions">
+        <a class="btn" href="/new">New Message</a>
+      </div>
+    </div>
   </body>
 </html>

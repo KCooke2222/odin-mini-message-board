@@ -1,4 +1,37 @@
-<p><%= message.text %></p>
-<p><%= message.user %></p>
-<p><%= message.added %></p>
-<a href="/">Back</a>
+<!-- details.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <h1>Message Details</h1>
+      </header>
+
+      <div class="detail-card">
+        <p class="text"><%= message.text %></p>
+        <dl>
+          <dt>From</dt>
+          <dd><%= message.user %></dd>
+          <dt>Posted</dt>
+          <dd><%= message.added.toLocaleString() %></dd>
+        </dl>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-secondary" href="/">← Back</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,9 +1,38 @@
-<!-- index.ejs -->
-<html>
-  <h1>Send Message</h1>
-  <form method="POST" action="/new">
-    <input type="text" id="user" name="user" />
-    <input type="text" id="text" name="text" />
-    <button type="submit">Submit</button>
-  </form>
+<!-- form.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Message</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <h1>Send a Message</h1>
+      </header>
+
+      <form class="form-card" method="POST" action="/new">
+        <div class="form-field">
+          <label for="user">Name</label>
+          <input type="text" id="user" name="user" placeholder="Your name" required />
+        </div>
+        <div class="form-field">
+          <label for="text">Message</label>
+          <input type="text" id="text" name="text" placeholder="Say something…" required />
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="/">Cancel</a>
+          <button class="btn" type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </body>
 </html>
