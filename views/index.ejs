@@ -21,16 +21,16 @@
       </header>
 
       <ul class="messages">
-        <% messages.forEach((message, index) => { %>
+        <% messages.forEach((message) => { %>
           <li class="message-card">
             <div class="body">
               <p class="text"><%= message.text %></p>
               <p class="meta">
-                <span class="author"><%= message.user %></span>
+                <span class="author"><%= message.username %></span>
                 · <%= message.added.toLocaleString() %>
               </p>
             </div>
-            <a class="info-link" href="/details/<%= index %>" title="Details">ℹ️</a>
+            <a class="info-link" href="/details/<%= message.id %>" title="Details">ℹ️</a>
           </li>
         <% }); %>
       </ul>
